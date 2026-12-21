@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Patil | Software Developer</title>
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bg: '#090d16',
+                        card: 'rgba(15, 23, 42, 0.55)',
+                        primary: '#38bdf8',
+                        secondary: '#818cf8',
+                        accent: '#2dd4bf',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- ==================== Ambient Background Glows ==================== -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="orb w-96 h-96 bg-sky-500/30 -top-24 -left-24"></div>
+        <div class="orb w-[30rem] h-[30rem] bg-indigo-500/20 top-1/3 -right-32"></div>
+        <div class="orb w-80 h-80 bg-teal-500/20 bottom-0 left-1/4"></div>
+        <div class="absolute inset-0 dot-grid opacity-30"></div>
+    </div>
+
+    <!-- ==================== Floating Modern Navbar ==================== -->
+    <header class="fixed top-4 inset-x-0 z-50 px-4">
+        <div class="max-w-5xl mx-auto glass rounded-2xl px-5 py-3 flex items-center justify-between shadow-2xl shadow-black/40">
+            <!-- Brand Logo -->
+            <a href="#about" class="font-mono font-bold text-lg tracking-tight text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+                Sai<span class="text-primary">.Portfolio</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300" aria-label="Primary navigation">
+                <a href="#about" class="nav-link hover:text-white transition-colors">About</a>
+                <a href="#resume" class="nav-link hover:text-white transition-colors">Experience</a>
+                <a href="#skills" class="nav-link hover:text-white transition-colors">Skills</a>
+                <a href="#projects" class="nav-link hover:text-white transition-colors">Projects</a>
+                <a href="#contact" class="px-4 py-2 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500 hover:text-slate-950 transition-all font-semibold">
+                    Contact Me
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" type="button" class="md:hidden text-slate-200 hover:text-white p-1.5 rounded-lg glass" aria-label="Toggle navigation menu" aria-expanded="false">
+                <i class="ph ph-list text-2xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <nav id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 glass rounded-2xl p-4 flex-col gap-2 text-sm font-medium text-slate-300 shadow-2xl">
+            <a href="#about" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">About</a>
+            <a href="#resume" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Experience &amp; Education</a>
+            <a href="#skills" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Skills</a>
+            <a href="#projects" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Projects</a>
+            <a href="#contact" class="mobile-nav-link px-4 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-semibold text-center mt-1">Contact Me</a>
+        </nav>
+    </header>
+
+    <!-- ==================== Main Content ==================== -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 space-y-28">
+
+        <!-- Hero Section -->
+        <section id="about" class="min-h-[75vh] flex items-center">
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 space-y-6 reveal active">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-mono text-sky-300 border border-sky-400/20">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 -ml-4"></span>
+                        Available for new opportunities
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="font-mono text-sm sm:text-base text-slate-400">Hi, my name is</p>
+                        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white">
+                            Sai Patil<span class="text-primary">.</span>
+                        </h1>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-400">
+                            Software <span class="text-gradient">Developer</span>.
+                        </h2>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl">
+                        I build scalable and reliable backend applications using <span class="text-white font-medium">Java, Spring Boot, REST APIs, and SQL</span>. I have hands-on experience developing secure RESTful services, implementing JWT-based authentication, and building event-driven microservices architectures using Apache Kafka.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold shadow-lg shadow-sky-500/25 hover:brightness-110 transition-all">
+                            View Projects
+                            <i class="ph ph-arrow-right font-bold"></i>
+                        </a>
+                        <a href="https://github.com/patilsai04" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass text-slate-200 hover:text-white hover:border-slate-500 transition-all font-medium">
+                            <i class="ph ph-github-logo text-lg"></i>
+                            GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/sai-patil-686a71230" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass text-slate-200 hover:text-white hover:border-slate-500 transition-all font-medium">
+                            <i class="ph ph-linkedin-logo text-lg text-sky-400"></i>
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Profile Visual -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end reveal active">
+                    <div class="relative group">
+                        <!-- Animated Gradient Ring -->
+                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-sky-500 via-indigo-500 to-teal-400 opacity-40 blur-lg group-hover:opacity-70 transition-opacity duration-500"></div>
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-3xl glass p-3 overflow-hidden">
+                            <img
+                                src="assets/Sai11.jpg"
+                                onerror="this.src='https://placehold.co/400x400/0f172a/38bdf8?text=Sai+Patil'"
+                                alt="Profile photo of Sai Patil"
+                                class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-105"
+                            >
+                        </div>
+                        <!-- Floating Stat Badge -->
+                        <div class="absolute -bottom-4 -left-4 glass px-4 py-2.5 rounded-2xl border border-slate-700/80 shadow-xl flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-sky-500/20 flex items-center justify-center text-sky-400">
+                                <i class="ph ph-code text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-mono text-slate-400">Specialization</p>
+                                <p class="text-xs font-semibold text-white">Java &amp; Spring Boot</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento-Style Experience & Education Section -->
+        <section id="resume" class="scroll-mt-28 space-y-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-primary mb-2">Background</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Education &amp; <span class="text-gradient">Experience</span></h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">My academic foundation and hands-on industry experience building backend systems.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Education Card + Quick Stats (Takes 5 cols on Desktop) -->
+                <div class="lg:col-span-5 flex flex-col gap-6 reveal">
+                    <article class="glass glass-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-primary">
+                                    <i class="ph ph-graduation-cap text-2xl"></i>
+                                </div>
+                                <span class="font-mono text-xs px-3 py-1.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/25">
+                                    2021 – 2025
+                                </span>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-white mb-2">B.Tech – Computer Science and Engineering</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                D.Y. Patil College Of Engineering And Technology, Kasaba Bawada, Kolhapur
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-700 flex items-center justify-between">
+                            <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">Academic Score</span>
+                            <span class="text-lg font-bold text-white font-mono">CGPA: <span class="text-primary">8.22</span>/10</span>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Experience Card (Takes 7 cols on Desktop) -->
+                <article class="lg:col-span-7 glass glass-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-secondary">
+                                    <i class="ph ph-briefcase text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Software Application Developer</h3>
+                                    <p class="text-slate-400 text-sm">Sahas Labs Pvt. Ltd., Kolhapur</p>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs px-3 py-1.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">
+                                Jan 2025 – Aug 2026
+                            </span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <li class="flex items-start gap-3">
+                                <i class="ph ph-caret-right text-secondary mt-1 shrink-0"></i>
+                                <span>Developed and maintained RESTful APIs using Java and Spring Boot for an Industrial IoT Management Platform.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="ph ph-caret-right text-secondary mt-1 shrink-0"></i>
+                                <span>Designed and implemented backend modules for Company, Plant, Machine, and Device management.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="ph ph-caret-right text-secondary mt-1 shrink-0"></i>
+                                <span>Implemented entity relationships using Spring Data JPA, Hibernate, and MySQL.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="ph ph-caret-right text-secondary mt-1 shrink-0"></i>
+                                <span>Implemented JWT-based authentication and Role-Based Access Control (RBAC) for Company Admin, Plant Admin, and Machine Admin roles.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="ph ph-caret-right text-secondary mt-1 shrink-0"></i>
+                                <span>Developed DTOs, request validations, and global exception handling to improve API reliability and maintainability.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="ph ph-caret-right text-secondary mt-1 shrink-0"></i>
+                                <span>Integrated backend REST APIs with Flutter mobile and React web applications.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="scroll-mt-28 space-y-12">
+            <div class="text-center max-w-2xl mx-auto reveal">
+                <p class="font-mono text-xs uppercase tracking-widest text-primary mb-2">Tech Stack</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Technical <span class="text-gradient">Arsenal</span></h2>
+                <p class="text-slate-400 text-sm sm:text-base">Technologies and tools I use to build scalable and robust backend applications.</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Core Backend -->
+                <div class="reveal">
+                    <h3 class="text-sm font-mono uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+                        <span class="w-6 h-px bg-sky-500/60"></span>
+                        Core Backend
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                        <div class="glass glass-hover rounded-2xl p-5 flex flex-col items-center gap-3">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" class="w-10 h-10" loading="lazy">
+                            <span class="text-sm font-medium text-slate-200">Java</span>
+                        </div>
+                        <div class="glass glass-hover rounded-2xl p-5 flex flex-col items-center gap-3">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot" class="w-10 h-10" loading="lazy">
+                            <span class="text-sm font-medium text-slate-200">Spring Boot</span>
+                        </div>
+                        <div class="glass glass-hover rounded-2xl p-5 flex flex-col items-center gap-3">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hibernate/hibernate-original.svg" alt="Hibernate" class="w-10 h-10" loading="lazy">
+                            <span class="text-sm font-medium text-slate-200">Hibernate</span>
+                        </div>
+                        <div class="glass glass-hover rounded-2xl p-5 flex flex-col items-center gap-3 col-span-2 sm:col-span-1">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="w-10 h-10" loading="lazy">
+                            <span class="text-sm font-medium text-slate-200">Python</span>
+                        </div>
+                        <div class="glass glass-hover rounded-2xl p-5 flex flex-col items-center gap-3 col-span-2 sm:col-span-1">
+                            <img src="assets/security.jpg" alt="Spring Security and JWT" class="w-10 h-10" loading="lazy">
+                            <span class="text-sm font-medium text-slate-200">Spring Security + JWT</span>
+                        </div>
+                        <div class="glass glass-hover rounded-2xl p-5 flex flex-col items-center gap-3 col-span-2 sm:col-span-1">
+                            <img src="assets/Apache Kafka.png" alt="Apache Kafka" class="w-10 h-10 object-contain bg-white rounded-lg p-1" loading="lazy">
+                            <span class="text-sm font-medium text-slate-200">Apache Kafka</span>
+                        </div>
+                        <div class="glass glass-hover rounded-2xl p-4 flex flex-col items-center gap-2.5">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="w-9 h-9" loading="lazy">
+                            <span class="text-xs font-medium text-slate-200">MySQL</span>
+                        </div>
+                        <div class="glass glass-hover rounded-2xl p-4 flex flex-col items-center gap-2.5">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="w-9 h-9" loading="lazy">
+                            <span class="text-xs font-medium text-slate-200">PostgreSQL</span>
+                        </div>
+                        <div class="glass glass-hover rounded-2xl p-4 flex flex-col items-center gap-2.5">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="w-9 h-9" loading="lazy">
+                            <span class="text-xs font-medium text-slate-200">Docker</span>
+                        </div>
+                        <div class="glass glass-hover rounded-2xl p-4 flex flex-col items-center gap-2.5">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="w-9 h-9" loading="lazy">
+                            <span class="text-xs font-medium text-slate-200">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="scroll-mt-28 space-y-10">
+            <!-- Section Heading -->
+            <div class="reveal">
+                <p class="font-mono text-xs uppercase tracking-widest text-primary mb-2">PORTFOLIO</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-2">
+                    Featured <span class="text-gradient">Projects</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Real-world backend projects focused on Spring Boot, microservices, event-driven architecture, and application security.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Project 1: Kafka Order Management -->
+                <article class="glass glass-hover rounded-3xl overflow-hidden flex flex-col reveal">
+                    <div class="h-44 dot-grid bg-gradient-to-br from-orange-500/15 via-slate-900/80 to-indigo-500/10 relative flex items-center justify-center border-b border-slate-800/80">
+                        <i class="ph ph-circles-three-plus text-6xl text-primary opacity-90"></i>
+                        <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 text-xs font-mono">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Source Available
+                        </span>
+                    </div>
+
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-mono uppercase tracking-wider text-primary">Distributed Systems</span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2.5">Kafka-Based Order Management System</h3>
+
+                        <p class="text-sm text-slate-300/90 leading-relaxed mb-6 flex-1">
+                            An event-driven microservices application built with Spring Boot and Apache Kafka. Implements Saga Choreography and the Transactional Outbox Pattern to coordinate order, payment, and inventory workflows across independent services.
+                        </p>
+
+                        <ul class="text-sm text-slate-400 space-y-2 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i class="ph ph-check-circle text-emerald-400 mt-0.5"></i>
+                                Three independent microservices
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="ph ph-check-circle text-emerald-400 mt-0.5"></i>
+                                Saga Choreography Pattern
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="ph ph-check-circle text-emerald-400 mt-0.5"></i>
+                                Transactional Outbox Pattern
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="ph ph-check-circle text-emerald-400 mt-0.5"></i>
+                                Event-driven communication using Kafka
+                            </li>
+                        </ul>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-400/20">Java 17</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-400/20">Spring Boot</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-400/20">Apache Kafka</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-400/20">MySQL</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-400/20">Hibernate</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-400/20">Docker</span>
+                        </div>
+
+                        <a
+                            href="https://github.com/patilsai04/kafka-order-management"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full py-3 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-slate-950 border border-sky-400/30 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="ph ph-github-logo text-lg"></i>
+                            View Source Code
+                            <i class="ph ph-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2: Spring Security JWT -->
+                <article class="glass glass-hover rounded-3xl overflow-hidden flex flex-col reveal">
+                    <div class="h-44 dot-grid bg-gradient-to-br from-emerald-500/15 via-slate-900/80 to-teal-500/10 relative flex items-center justify-center border-b border-slate-800/80">
+                        <i class="ph ph-shield-check text-6xl text-secondary opacity-90"></i>
+                        <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 text-xs font-mono">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Source Available
+                        </span>
+                    </div>
+
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Backend Security</span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white mb-2.5">Spring Security &amp; JWT Authentication</h3>
+
+                        <p class="text-sm text-slate-300/90 leading-relaxed mb-6 flex-1">
+                            A secure authentication and authorization system built using Spring Boot and Spring Security. Implements JWT-based authentication, role-based access control, and protected REST endpoints for secure application access.
+                        </p>
+
+                        <ul class="text-sm text-slate-400 space-y-2 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i class="ph ph-check-circle text-emerald-400 mt-0.5"></i>
+                                User registration and login
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="ph ph-check-circle text-emerald-400 mt-0.5"></i>
+                                JWT token generation and validation
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="ph ph-check-circle text-emerald-400 mt-0.5"></i>
+                                Role-Based Access Control
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="ph ph-check-circle text-emerald-400 mt-0.5"></i>
+                                Refresh token support
+                            </li>
+                        </ul>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-400/20">Java 17</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-400/20">Spring Boot</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-400/20">Spring Security</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-400/20">JWT</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-400/20">JPA / Hibernate</span>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-400/20">MySQL</span>
+                        </div>
+
+                        <a
+                            href="https://github.com/patilsai04/spring-security-jwt"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full py-3 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-slate-950 border border-sky-400/30 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="ph ph-github-logo text-lg"></i>
+                            View Source Code
+                            <i class="ph ph-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="scroll-mt-28 reveal">
+            <div class="glass rounded-3xl p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-primary mb-2">Get In Touch</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Let&apos;s build something reliable.</h2>
+                    <p class="text-slate-400 text-sm max-w-xl">
+                        Open to backend engineering roles, microservices consulting, and technical collaborations.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://www.linkedin.com/in/sai-patil-686a71230" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold hover:brightness-110 transition-all">
+                        <i class="ph ph-linkedin-logo text-lg"></i>
+                        Connect on LinkedIn
+                    </a>
+                    <a href="https://github.com/patilsai04" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass text-slate-200 hover:text-white transition-all font-medium">
+                        <i class="ph ph-github-logo text-lg"></i>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
